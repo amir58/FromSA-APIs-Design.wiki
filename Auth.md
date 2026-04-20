@@ -157,7 +157,7 @@ Failure:
 
 ## Login
 
-**Source model:** `LoginEntity` (`lib/features/login_entity.dart`)
+**Source model:** `LoginParams` (`lib/features/login_params.dart`)
 
 ### Endpoint (assumed)
 
@@ -171,15 +171,12 @@ Failure:
 }
 ```
 
-### Success Response (Entity-backed)
+### Success Response
 
 ```json
 {
   "success": true,
   "message": "Login request accepted",
-  "data": {
-    "phoneNumber": "string"
-  }
 }
 ```
 
