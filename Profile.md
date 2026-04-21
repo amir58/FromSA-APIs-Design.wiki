@@ -92,7 +92,14 @@ Success:
 ```json
 {
   "success": true,
-  "data": null,
+  "data": {
+    "firstName": "string",
+    "lastName": "string",
+    "email": "string",
+    "phoneNumber": "string",
+    "gender": "string",
+    "imageUrl": "string"
+  }
   "message": "Profile updated successfully"
 }
 ```
