@@ -1,4 +1,4 @@
-# Profile API Design (Based on `lib/features/features/profile`)
+# API Design (Based on `lib/features/features/profile`)
 
 ## Base Response Contract
 
@@ -7,7 +7,7 @@ For any profile feature that **does not have an Entity model**, response should 
 ```json
 {
   "success": true,
-  "data": object,
+  "data": null,
   "message": "Operation completed successfully"
 }
 ```
@@ -28,7 +28,7 @@ Failure:
 
 **Source model:** `ProfileEntity` (`lib/features/features/profile/profile_entity.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `GET /profile`
 
@@ -65,24 +65,124 @@ No body
 
 ---
 
-## Get Notification Center
+## Update Profile
 
-**Source model:** `NotificationCenterEntity` (`lib/features/features/profile/notification_center_entitiy.dart`)
+**Source model:** `UpdateProfileParams` (`lib/features/features/profile/update_profile_params.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
-`GET /profile/notification-center`
+`PUT /profile`
 
 ### Request
 
-No body
+```json
+{
+  "firstName": "string",
+  "lastName": "string",
+  "email": "string"
+}
+```
+
+### Response
+
+_No entity -> use base response contract._
+
+Success:
+
+```json
+{
+  "success": true,
+  "data": null,
+  "message": "Profile updated successfully"
+}
+```
+
+Failure:
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Invalid profile data"
+}
+```
+
+---
+
+## Update Profile Image
+
+**Source models:**
+
+- `UpdateProfileImageParams` (`lib/features/features/profile/update_profile_image_params.dart`)
+- `UpdateProfileImageEntity` (`lib/features/features/profile/update_profile_image_entity.dart`)
+
+### Endpoint
+
+`PUT /profile/image`
+
+### Request
+
+`multipart/form-data`
+
+```json
+{
+  "image": "file"
+}
+```
 
 ### Success Response (Entity-backed)
 
 ```json
 {
   "success": true,
-  "message": "Notification settings loaded",
+  "message": "Profile image updated",
+  "data": {
+    "imageUrl": "string"
+  }
+}
+```
+
+### Failure Response
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unsupported image format"
+}
+```
+
+---
+
+## Update Notification Center
+
+**Source models:**
+
+- `NotificationCenterParams` (`lib/features/features/profile/notification_center_params.dart`)
+- `NotificationCenterEntity` (`lib/features/features/profile/notification_center_entitiy.dart`)
+
+### Endpoint
+
+`PUT /profile/notification-center`
+
+### Request
+
+```json
+{
+  "orderNotifications": true,
+  "offersAndDiscountsNotifications": true,
+  "preferredNotifications": true,
+  "paymentNotifications": true,
+  "generalNotifications": true
+}
+```
+
+### Success Response (Entity-backed)
+
+```json
+{
+  "success": true,
+  "message": "Notification preferences updated",
   "data": {
     "orderNotifications": true,
     "offersAndDiscountsNotifications": true,
@@ -99,53 +199,47 @@ No body
 {
   "success": false,
   "data": null,
-  "message": "Unable to load notification settings"
+  "message": "Unable to update notification preferences"
 }
 ```
 
 ---
 
-## Update Notification Center
+## Get Notification Center
 
-**Source model:** `NotificationCenterParams` (`lib/features/features/profile/notification_center_params.dart`)
+**Source model:** `NotificationCenterEntity` (`lib/features/features/profile/notification_center_entitiy.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
-`PATCH /profile/notification-center`
+`GET /profile/notification-center`
 
 ### Request
 
-```json
-{
-  "orderNotifications": true,
-  "offersAndDiscountsNotifications": true,
-  "preferredNotifications": true,
-  "paymentNotifications": true,
-  "generalNotifications": true
-}
-```
+No body
 
-### Response
-
-_No entity -> use base response contract._
-
-Success:
+### Success Response (Entity-backed)
 
 ```json
 {
   "success": true,
-  "data": null,
-  "message": "Notification settings updated"
+  "message": "Notification preferences loaded",
+  "data": {
+    "orderNotifications": true,
+    "offersAndDiscountsNotifications": true,
+    "preferredNotifications": true,
+    "paymentNotifications": true,
+    "generalNotifications": true
+  }
 }
 ```
 
-Failure:
+### Failure Response
 
 ```json
 {
   "success": false,
   "data": null,
-  "message": "Unable to update notification settings"
+  "message": "Unable to load notification preferences"
 }
 ```
 
@@ -155,7 +249,7 @@ Failure:
 
 **Source model:** `PrivacyPolicyEntity` (`lib/features/features/profile/privacy_policy_entity.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `GET /profile/privacy-policy`
 
@@ -168,12 +262,14 @@ No body
 ```json
 {
   "success": true,
-  "message": "Policy loaded",
+  "message": "Privacy policy loaded",
   "data": [
     {
       "id": 1,
       "title": "string",
-      "paragraphs": ["string"]
+      "paragraphs": [
+        "string"
+      ]
     }
   ]
 }
@@ -185,7 +281,7 @@ No body
 {
   "success": false,
   "data": null,
-  "message": "Unable to load policy"
+  "message": "Unable to load privacy policy"
 }
 ```
 
@@ -195,7 +291,7 @@ No body
 
 **Source model:** `SocialMediaEntity` (`lib/features/features/profile/social_media_entity.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `GET /profile/social-media`
 
@@ -235,7 +331,7 @@ No body
 
 **Source model:** `DeleteAccountReasonEntity` (`lib/features/features/profile/delete_account_reason_entity.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `GET /profile/delete-account/reasons`
 
@@ -274,7 +370,7 @@ No body
 
 **Source model:** `DeleteAccountReasonParams` (`lib/features/features/profile/delete_account_reason_params.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `POST /profile/delete-account`
 
@@ -316,15 +412,13 @@ Failure:
 
 **Source model:** `LogoutParams` (`lib/features/features/profile/logout_params.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `POST /profile/logout`
 
 ### Request
 
-```json
-{}
-```
+No body
 
 ### Response
 
@@ -354,6 +448,7 @@ Failure:
 
 ## Notes
 
-- Field names match the current Dart models in `lib/features/features/profile/`.
-- Any endpoint marked **assumed** should be aligned with backend routing conventions.
-- Features without a dedicated entity return `{ success, data, message }` with `data: null` for action-style operations.
+- Field names match your current Dart profile models exactly.
+- Endpoints are inferred from model names and grouped under `/profile`.
+- `logout_params.dart` has an empty params model, so request body is documented as empty.
+- File name `notification_center_entitiy.dart` is kept as-is in references to match source.
