@@ -220,6 +220,7 @@ No body
   "message": "Onboarding loaded",
   "data": [
     {
+      "id": number
       "title": "string",
       "description": "string",
       "imageUrl": "string"
