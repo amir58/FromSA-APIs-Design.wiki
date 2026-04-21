@@ -7,6 +7,7 @@ For any feature that **does not have an Entity model**, response should be:
 ```json
 {
   "success": true,
+  "data": object
   "message": "Operation completed successfully"
 }
 ```
@@ -16,6 +17,7 @@ Failure:
 ```json
 {
   "success": false,
+  "data": null
   "message": "Reason of failure"
 }
 ```
@@ -51,6 +53,7 @@ Success:
 ```json
 {
   "success": true,
+  "data": null
   "message": "Registration request created"
 }
 ```
@@ -60,6 +63,7 @@ Failure:
 ```json
 {
   "success": false,
+  "data": null
   "message": "Phone number already exists"
 }
 ```
@@ -91,6 +95,7 @@ Success:
 ```json
 {
   "success": true,
+  "data": null
   "message": "OTP sent successfully"
 }
 ```
@@ -100,6 +105,7 @@ Failure:
 ```json
 {
   "success": false,
+  "data": null
   "message": "Too many attempts, try later"
 }
 ```
@@ -149,6 +155,7 @@ Failure:
 ```json
 {
   "success": false,
+  "data": null
   "message": "Invalid OTP"
 }
 ```
@@ -176,6 +183,7 @@ Failure:
 ```json
 {
   "success": true,
+  "data": null
   "message": "Login request accepted",
 }
 ```
@@ -185,6 +193,7 @@ Failure:
 ```json
 {
   "success": false,
+  "data": null
   "message": "User not found"
 }
 ```
@@ -224,6 +233,7 @@ No body
 ```json
 {
   "success": false,
+  "data": null
   "message": "Unable to load onboarding data"
 }
 ```
