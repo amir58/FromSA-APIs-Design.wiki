@@ -41,6 +41,7 @@ Failure:
   "email": "string",
   "phoneNumber": "string",
   "gender": "string"
+  "dateOfBirth": "date"
 }
 ```
 
