@@ -40,7 +40,7 @@ Failure:
   "lastName": "string",
   "email": "string",
   "phoneNumber": "string",
-  "gender": "string"
+  "gender": "string",
   "dateOfBirth": "date"
 }
 ```
@@ -145,6 +145,7 @@ Failure:
     "email": "string",
     "phoneNumber": "string",
     "gender": "string",
+    "dateOfBirth": "date",
     "token": "string",
     "refreshToken": "string"
   }
