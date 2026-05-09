@@ -225,7 +225,8 @@ No body
       "id": number
       "title": "string",
       "description": "string",
-      "imageUrl": "string"
+      "mediaType": "string", => image || video
+      "mediaUrl": "string"
     }
   ]
 }
