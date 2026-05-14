@@ -331,6 +331,41 @@ No body
   "message": "Unable to load social media links"
 }
 ```
+---
+
+## ContactUs
+
+### Endpoint
+
+`POST /profile/contact-us`
+
+### Request
+
+No body
+
+### Response
+
+Success:
+
+```json
+{
+  "success": true,
+  "data": {
+     "whatsapp":"+966512345678"
+  },
+  "message": "ContactUs successfully"
+}
+```
+
+Failure:
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Failed to get data"
+}
+```
 
 ---
 
