@@ -1,8 +1,12 @@
-# API Design (Based on `lib/contracts`)
+# Contracts API Design
+
+Based on `AUTH_API_DESIGN.md`, `PROFILE_API_DESIGN.md`, and the Dart contracts in `lib/contracts`.
 
 ## Base Response Contract
 
-For any contracts endpoint, response should be:
+All endpoints should use the same response envelope used by the auth and profile API designs.
+
+Success:
 
 ```json
 {
@@ -24,11 +28,11 @@ Failure:
 
 ---
 
-## Get Shopping
+## Get Shopping Data
 
 **Source model:** `ShoppingEntity` (`lib/contracts/shopping.dart`)
 
-### Endpoint (assumed)
+### Endpoint
 
 `GET /shopping`
 
@@ -75,15 +79,25 @@ No body
 
 ## Get Store
 
-**Source model:** `StoreEntity` (`lib/contracts/store.dart`)
+**Source models:**
 
-### Endpoint (assumed)
+- `StoreEntity` (`lib/contracts/store.dart`)
+- `StoreProductEntity` (`lib/contracts/store.dart`)
+- `ReviewEntity` (`lib/contracts/store.dart`)
+
+### Endpoint
 
 `GET /stores/{storeId}`
 
 ### Request
 
-No body
+Path parameters:
+
+```json
+{
+  "storeId": 1
+}
+```
 
 ### Success Response (Entity-backed)
 
@@ -101,7 +115,7 @@ No body
       {
         "id": 1,
         "userName": "string",
-        "createdAt": "2026-05-25T18:39:00.000Z",
+        "createdAt": "2026-05-25T00:00:00.000Z",
         "comment": "string",
         "rating": 4.5,
         "images": [
@@ -115,11 +129,11 @@ No body
         "images": [
           "string"
         ],
-        "isFavorite": true,
+        "isFavorite": false,
         "productName": "string",
         "brandName": "string",
-        "priceAfterDiscount": 99.99,
-        "priceBeforeDiscount": 149.99
+        "priceAfterDiscount": 99.0,
+        "priceBeforeDiscount": 120.0
       }
     ]
   }
@@ -138,8 +152,289 @@ No body
 
 ---
 
+## Get Products By Category
+
+**Source models:**
+
+- `ProductByCategoryRequest` (`lib/contracts/products_by_category.dart`)
+- `ProductsByCategoryEntity` (`lib/contracts/products_by_category.dart`)
+- `StoreProductEntity` (`lib/contracts/store.dart`)
+
+### Endpoint
+
+`GET /categories/{categoryId}/products`
+
+### Request
+
+Path parameters:
+
+```json
+{
+  "categoryId": 1
+}
+```
+
+### Success Response (Entity-backed)
+
+```json
+{
+  "success": true,
+  "message": "Products loaded",
+  "data": {
+    "products": [
+      {
+        "id": 1,
+        "images": [
+          "string"
+        ],
+        "isFavorite": false,
+        "productName": "string",
+        "brandName": "string",
+        "priceAfterDiscount": 99.0,
+        "priceBeforeDiscount": 120.0
+      }
+    ]
+  }
+}
+```
+
+### Failure Response
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unable to load products"
+}
+```
+
+---
+
+## Add To Favorite
+
+**Source model:** `AddToFavoriteRequest` (`lib/contracts/add_to_favorite.dart`)
+
+### Endpoint
+
+`POST /favorites`
+
+### Request
+
+```json
+{
+  "productId": 1
+}
+```
+
+### Response
+
+_No entity -> use base response contract._
+
+Success:
+
+```json
+{
+  "success": true,
+  "data": null,
+  "message": "Product added to favorites"
+}
+```
+
+Failure:
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unable to add product to favorites"
+}
+```
+
+---
+
+## Get Search Init
+
+**Source models:**
+
+- `SearchInitEntity` (`lib/contracts/search_init.dart`)
+- `StoreProductEntity` (`lib/contracts/store.dart`)
+
+### Endpoint
+
+`GET /search/init`
+
+### Request
+
+No body
+
+### Success Response (Entity-backed)
+
+```json
+{
+  "success": true,
+  "message": "Search init loaded",
+  "data": {
+    "suggestions": [
+      "string"
+    ],
+    "productsWatchedPreviously": [
+      {
+        "id": 1,
+        "images": [
+          "string"
+        ],
+        "isFavorite": false,
+        "productName": "string",
+        "brandName": "string",
+        "priceAfterDiscount": 99.0,
+        "priceBeforeDiscount": 120.0
+      }
+    ]
+  }
+}
+```
+
+### Failure Response
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unable to load search init"
+}
+```
+
+---
+
+## Get Search Filters
+
+**Source models:**
+
+- `SearchInitEntity` (`lib/contracts/search_filter.dart`)
+- `MainCategory` (`lib/contracts/search_filter.dart`)
+- `SubCategory` (`lib/contracts/search_filter.dart`)
+- `ColorEntity` (`lib/contracts/search_filter.dart`)
+- `SizeEntity` (`lib/contracts/search_filter.dart`)
+
+### Endpoint
+
+`GET /search/filters`
+
+### Request
+
+No body
+
+### Success Response (Entity-backed)
+
+```json
+{
+  "success": true,
+  "message": "Search filters loaded",
+  "data": {
+    "mainCategories": [
+      {
+        "id": 1,
+        "name": "string",
+        "subCategories": [
+          {
+            "id": 1,
+            "name": "string"
+          }
+        ]
+      }
+    ],
+    "colors": [
+      {
+        "id": 1,
+        "name": "string",
+        "hexCode": "#000000"
+      }
+    ],
+    "sizes": [
+      {
+        "id": 1,
+        "name": "string"
+      }
+    ]
+  }
+}
+```
+
+### Failure Response
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unable to load search filters"
+}
+```
+
+---
+
+## Search Products
+
+**Source models:**
+
+- `SearchResultRequest` (`lib/contracts/search_result.dart`)
+- `SearchResultEntity` (`lib/contracts/search_result.dart`)
+- `StoreProductEntity` (`lib/contracts/store.dart`)
+
+### Endpoint
+
+`GET /search`
+
+### Request
+
+Query parameters:
+
+```json
+{
+  "query": "string",
+  "categoryId": "string",
+  "colorId": "string",
+  "sizeId": "string"
+}
+```
+
+### Success Response (Entity-backed)
+
+```json
+{
+  "success": true,
+  "message": "Search results loaded",
+  "data": {
+    "products": [
+      {
+        "id": 1,
+        "images": [
+          "string"
+        ],
+        "isFavorite": false,
+        "productName": "string",
+        "brandName": "string",
+        "priceAfterDiscount": 99.0,
+        "priceBeforeDiscount": 120.0
+      }
+    ]
+  }
+}
+```
+
+### Failure Response
+
+```json
+{
+  "success": false,
+  "data": null,
+  "message": "Unable to search products"
+}
+```
+
+---
+
 ## Notes
 
-- Field names match the current Dart contract models exactly.
-- Endpoints are inferred because `lib/contracts` only defines entities and no endpoint constants currently exist for these contracts.
-- `createdAt` should be returned as an ISO 8601 string and parsed into `DateTime`.
+- Field names match the current Dart contracts exactly.
+- Endpoints are inferred from contract names and grouped by shopping, stores, favorites, categories, and search.
+- `search_init.dart` and `search_filter.dart` both define a `SearchInitEntity`; API consumers should treat them as separate endpoint payloads until the Dart contracts are renamed.
