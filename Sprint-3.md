@@ -56,7 +56,10 @@ No body
     "mainBanners": [
       {
         "id": "string",
-        "imageUrl": "string"
+        "imageUrl": "string",
+        "title": "string",
+        "description": "string",
+        "buttonUrl": "string"
       }
     ],
     "bestSellers": [ // Max 10 Products
@@ -96,12 +99,18 @@ No body
     ],
     "singleBanner": {
       "id": "string",
-      "imageUrl": "string"
+      "imageUrl": "string",
+      "title": "string",
+      "description": "string",
+      "buttonUrl": "string"
     },
     "sliderBanners": [
       {
         "id": "string",
-        "imageUrl": "string"
+        "imageUrl": "string",
+        "title": "string",
+        "description": "string",
+        "buttonUrl": "string"
       }
     ],
     "stores": [ Max 8 Stores
